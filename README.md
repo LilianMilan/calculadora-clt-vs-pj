@@ -51,3 +51,7 @@ Baixe o repositório e abra o `index.html` no navegador. O projeto é HTML, CSS 
 1. Em `calculos.js`, troque as tabelas de INSS e IR, o `DAS_MEI` e o `LIMITE_ANUAL_MEI`, que ficam no começo do arquivo.
 2. Na função `irrf`, do mesmo arquivo, revise os valores da isenção e da redução do IR.
 3. Em `index.html`, atualize o teto do INSS e o limite do MEI citados nos textos.
+
+## Licença
+
+[MIT](LICENSE): você pode usar, copiar e modificar o código, desde que mantenha o aviso de autoria.
