@@ -44,6 +44,7 @@ Baixe o repositório e abra o `index.html` no navegador. O projeto é HTML, CSS 
 | `index.html` | Textos, campos e estrutura da página |
 | `style.css` | Visual |
 | `calculos.js` | Tabelas de 2026 e regras de CLT, Simples Nacional e MEI |
+| `mascara.js` | Formatação dos campos de dinheiro durante a digitação |
 | `tela.js` | Leitura dos campos e exibição dos resultados |
 
 ### Atualizar para outro ano

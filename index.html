@@ -20,13 +20,13 @@
     </fieldset>
     <p class="aviso" id="aviso-mei" hidden>O MEI pode faturar até R$ 81.000 por ano (média de R$ 6.750 por mês) e paga um valor fixo mensal. Programação não é uma atividade permitida no MEI: use esta opção só se a sua atividade estiver na lista oficial.</p>
     <label>Salário CLT bruto mensal
-      <span class="entrada">R$ <input id="bruto" inputmode="decimal" value="10.500"></span></label>
+      <span class="entrada">R$ <input id="bruto" inputmode="decimal" value="10.500,00"></span></label>
     <label>Faturamento PJ mensal
-      <span class="entrada">R$ <input id="faturamento" inputmode="decimal" value="16.275"></span></label>
+      <span class="entrada">R$ <input id="faturamento" inputmode="decimal" value="16.275,00"></span></label>
     <label>Benefícios CLT por mês (VR, plano de saúde)
-      <span class="entrada">R$ <input id="beneficios" inputmode="decimal" value="1.300"></span></label>
+      <span class="entrada">R$ <input id="beneficios" inputmode="decimal" value="1.300,00"></span></label>
     <label>Contador por mês
-      <span class="entrada">R$ <input id="contador" inputmode="decimal" value="300"></span></label>
+      <span class="entrada">R$ <input id="contador" inputmode="decimal" value="300,00"></span></label>
   </form>
 
   <section class="grade">
@@ -62,6 +62,7 @@
 <footer>Estimativa simplificada. Não considera multa do FGTS, seguro-desemprego, férias não pagas no PJ nem a sua situação específica. Não é consultoria contábil.</footer>
 
 <script src="calculos.js"></script>
+<script src="mascara.js"></script>
 <script src="tela.js"></script>
 </body>
 </html>

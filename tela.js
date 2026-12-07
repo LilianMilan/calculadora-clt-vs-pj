@@ -3,14 +3,6 @@
 const el = id => document.getElementById(id);
 const reais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-// Aceita "10500", "10.500", "10.500,50" e "10500.50"
-function lerValor(texto) {
-  let t = texto.replace(/[^\d.,]/g, '');
-  const pontoDecimal = !t.includes(',') && /^\d+\.\d{1,2}$/.test(t);
-  if (!pontoDecimal) t = t.replace(/\./g, '').replace(',', '.');
-  return Math.min(parseFloat(t) || 0, 1e9);
-}
-
 // Linhas da conta: [texto, valor, tipo], com tipo 'desconto', 'soma' ou vazio
 function mostrarConta(id, linhas) {
   el(id).innerHTML = linhas.map(([texto, valor, tipo = '']) =>
@@ -101,7 +93,7 @@ function recalcular() {
 }
 
 // Cada tipo de empresa guarda o seu valor de contador (no MEI começa em zero)
-const contadorPorTipo = { me: el('contador').value, mei: '0' };
+const contadorPorTipo = { me: el('contador').value, mei: '0,00' };
 document.querySelectorAll('[name=tipo]').forEach(opcao => {
   opcao.addEventListener('change', () => {
     contadorPorTipo[ehMEI() ? 'me' : 'mei'] = el('contador').value;
@@ -110,11 +102,5 @@ document.querySelectorAll('[name=tipo]').forEach(opcao => {
   });
 });
 
-document.querySelectorAll('.entrada input').forEach(campo => {
-  campo.addEventListener('input', recalcular);
-  campo.addEventListener('blur', () => {
-    campo.value = lerValor(campo.value).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
-    recalcular();
-  });
-});
+document.querySelectorAll('.entrada input').forEach(campo => ativarMascara(campo, recalcular));
 recalcular();
