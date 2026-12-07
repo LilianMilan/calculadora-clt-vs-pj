@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>CLT vs PJ para Devs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>CLT vs PJ para Devs</h1>
+  <p class="pergunta">No fim do ano, sobra mais dinheiro sendo CLT ou PJ?</p>
+
+  <form class="grade campos" onsubmit="return false" autocomplete="off">
+    <fieldset class="tipo">
+      <legend>Qual é o tipo da sua empresa PJ?</legend>
+      <label><input type="radio" name="tipo" value="me" checked> Simples Nacional (ME)</label>
+      <label><input type="radio" name="tipo" value="mei"> MEI</label>
+    </fieldset>
+    <p class="aviso" id="aviso-mei" hidden>O MEI pode faturar até R$ 81.000 por ano (média de R$ 6.750 por mês) e paga um valor fixo mensal. Programação não é uma atividade permitida no MEI: use esta opção só se a sua atividade estiver na lista oficial.</p>
+    <label>Salário CLT bruto mensal
+      <span class="entrada">R$ <input id="bruto" inputmode="decimal" value="10.500"></span></label>
+    <label>Faturamento PJ mensal
+      <span class="entrada">R$ <input id="faturamento" inputmode="decimal" value="16.275"></span></label>
+    <label>Benefícios CLT por mês (VR, plano de saúde)
+      <span class="entrada">R$ <input id="beneficios" inputmode="decimal" value="1.300"></span></label>
+    <label>Contador por mês
+      <span class="entrada">R$ <input id="contador" inputmode="decimal" value="300"></span></label>
+  </form>
+
+  <section class="grade">
+    <article class="card" id="card-clt">
+      <h2>CLT</h2>
+      <p>Total anual <span class="total" id="clt-anual"></span></p>
+      <p>Equivalente por mês <span class="mensal" id="clt-mensal"></span></p>
+      <dl class="conta" id="clt-conta"></dl>
+    </article>
+    <article class="card" id="card-pj">
+      <h2 id="pj-titulo">PJ</h2>
+      <p>Total anual <span class="total" id="pj-anual"></span></p>
+      <p id="pj-limite" hidden>Acima do limite do MEI (R$ 81 mil/ano)</p>
+      <p id="pj-equivalente">Equivalente por mês <span class="mensal" id="pj-mensal"></span></p>
+      <dl class="conta" id="pj-conta"></dl>
+    </article>
+  </section>
+
+  <p class="resultado" id="resultado" aria-live="polite"></p>
+  <p class="empate">Para empatar com esse CLT, o PJ precisa faturar <strong id="empate"></strong> por mês<span id="empate-limite"></span>.</p>
+
+  <section class="card tabela">
+    <h2>Seu INSS no CLT, faixa por faixa</h2>
+    <p>Cada porcentagem vale só para o pedaço do salário que está dentro da faixa. Acima de R$ 8.475,55 (teto), o desconto não aumenta mais.</p>
+    <table>
+      <thead><tr><th>Faixa do salário</th><th>Alíquota</th><th>Desconto</th></tr></thead>
+      <tbody id="inss-faixas"></tbody>
+      <tfoot><tr><td colspan="2">Total do INSS por mês</td><td id="inss-total"></td></tr></tfoot>
+    </table>
+  </section>
+</main>
+
+<footer>Estimativa simplificada. Não considera multa do FGTS, seguro-desemprego, férias não pagas no PJ nem a sua situação específica. Não é consultoria contábil.</footer>
+
+<script src="calculos.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

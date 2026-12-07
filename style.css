@@ -1,0 +1,89 @@
+:root {
+  --fundo: #0e1116;
+  --painel: #161b22;
+  --borda: #2a313c;
+  --cinza: #22262c;
+  --texto: #eef1f5;
+  --suave: #9aa5b4;
+  --verde: #3ddc84;
+  --vermelho: #ff8f8f;
+  --amarelo: #f2c866;
+  --verde-fundo: #10271b;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main, footer { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+main { padding-top: 40px; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.15; letter-spacing: -.02em; }
+.pergunta { margin: 8px 0 28px; color: var(--suave); font-size: clamp(1.1rem, 3vw, 1.35rem); line-height: 1.4; }
+
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.campos { margin-bottom: 32px; }
+label { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; color: var(--suave); font-size: .9rem; }
+.entrada {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; padding: 0 14px;
+}
+.entrada:focus-within { border-color: var(--texto); box-shadow: 0 0 0 1px var(--texto); }
+.entrada input {
+  flex: 1; min-width: 0; padding: 12px 0; border: 0; outline: 0; background: none;
+  color: var(--texto); font: inherit; font-size: 1.2rem; font-weight: 600;
+}
+
+.tipo { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; padding: 0; border: 0; }
+.tipo legend { margin-bottom: 6px; padding: 0; color: var(--suave); font-size: .9rem; }
+.tipo label {
+  flex-direction: row; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer;
+  background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; font-size: 1rem;
+}
+.tipo label:has(:checked) { border-color: var(--texto); color: var(--texto); font-weight: 600; }
+.tipo label:focus-within { box-shadow: 0 0 0 1px var(--texto); }
+.tipo input { accent-color: var(--texto); }
+.aviso { grid-column: 1 / -1; color: var(--amarelo); font-size: .95rem; }
+
+.card { background: var(--painel); border: 1px solid var(--borda); border-radius: 16px; padding: 24px; min-width: 0; }
+.card.vence { border-color: var(--verde); }
+.card h2 { font-size: 1.1rem; margin-bottom: 12px; }
+.card p { color: var(--suave); font-size: .9rem; }
+.total { display: block; color: var(--texto); font-size: clamp(1.9rem, 5.4vw, 2.9rem); font-weight: 700; line-height: 1.2; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.card.inativo { background: var(--cinza); }
+.card.inativo h2, .card.inativo .total { color: var(--suave); }
+.card.vence .total { color: var(--verde); }
+.mensal { display: block; color: var(--texto); font-size: 1.4rem; font-weight: 600; overflow-wrap: anywhere; }
+.card p + p { margin-top: 16px; }
+
+.conta { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--borda); font-size: .95rem; }
+.conta div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+.conta dt { color: var(--suave); }
+.conta dd { margin: 0; white-space: nowrap; }
+.conta .desconto dd { color: var(--vermelho); }
+.conta .soma { margin: 4px 0; padding: 9px 0; border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda); font-weight: 700; }
+.conta .soma dt { color: var(--texto); }
+
+.tabela { margin-top: 32px; }
+.tabela h2 { font-size: 1.1rem; margin-bottom: 4px; }
+table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: 8px 0 8px 12px; text-align: right; border-top: 1px solid var(--borda); }
+th:first-child, td:first-child { padding-left: 0; text-align: left; }
+thead th { border: 0; color: var(--suave); font-weight: 400; font-size: .85rem; }
+tbody .inativa { color: var(--suave); }
+tfoot td { font-weight: 700; }
+
+.resultado {
+  margin-top: 16px; padding: 28px 24px; border-radius: 16px; text-align: center;
+  background: var(--painel); font-size: clamp(1.5rem, 4.5vw, 2.2rem); font-weight: 700; line-height: 1.25; letter-spacing: -.02em;
+}
+.resultado.alerta { color: var(--amarelo); }
+.resultado.vence { background: var(--verde-fundo); color: var(--verde); }
+.empate { margin-top: 20px; text-align: center; font-size: 1.1rem; }
+footer { margin-top: 40px; padding-bottom: 32px; color: var(--suave); font-size: .85rem; text-align: center; }
+
+@media (max-width: 600px) {
+  main { padding-top: 24px; }
+  .grade { grid-template-columns: 1fr; }
+}
